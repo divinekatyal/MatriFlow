@@ -130,4 +130,15 @@ assert(abs(results11.xA - 0.50) < 1e-10);
 assert(abs(results11.xB - 0.50) < 1e-10);
 
 assert(results11.balanceVerified == true);
+% Test 12: Zero flow in second feed
+
+results12 = matriflow_mixer(200, 0, 0.40, 0.50);
+
+assert(results12.totalFlow == 200);
+
+assert(abs(results12.xA - 0.40) < 1e-10);
+
+assert(abs(results12.xB - 0.60) < 1e-10);
+
+assert(results12.balanceVerified == true);
 disp('All MatriFlow tests passed!');
