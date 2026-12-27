@@ -1,8 +1,14 @@
 function results = matriflow_mixer(F1, F2, xA1, xA2)
 % Input validation
 
-if F1 < 0 || F2 < 0
-    error('Flow rates cannot be negative.')
+% Input validation: Feed flow rates
+
+if F1 < 0
+    error('Invalid input F1: First feed flow rate cannot be negative.')
+end
+
+if F2 < 0
+    error('Invalid input F2: Second feed flow rate cannot be negative.')
 end
 
 if xA1 < 0 || xA1 > 1 || xA2 < 0 || xA2 > 1
