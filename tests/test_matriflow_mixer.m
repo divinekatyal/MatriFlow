@@ -202,4 +202,12 @@ catch ME
     assert(strcmp(ME.message, ...
         'Invalid input F2: Second feed flow rate cannot be negative.'));
 end
+% Test 18: Verify exact first-feed mass-fraction diagnostic
+
+try
+    matriflow_mixer(100, 200, 1.2, 0.50);
+catch ME
+    assert(strcmp(ME.message, ...
+        'Invalid input xA1: First feed mass fraction must be between 0 and 1.'));
+end
 disp('All MatriFlow tests passed!');
