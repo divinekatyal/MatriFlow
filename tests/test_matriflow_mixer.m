@@ -86,4 +86,15 @@ catch
 end
 
 assert(errorCaught == true);
+% Test 8: Zero total feed flow
+
+errorCaught = false;
+
+try
+    matriflow_mixer(0, 0, 0.20, 0.50);
+catch
+    errorCaught = true;
+end
+
+assert(errorCaught == true);
 disp('All MatriFlow tests passed!');
