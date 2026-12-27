@@ -19,5 +19,26 @@ assert(abs(results.xB - 0.60) < 1e-10);
 
 % Check balance verification
 assert(results.balanceVerified == true);
+% Test 2: Equal feed rates
 
+results2 = matriflow_mixer(100, 100, 0.10, 0.30);
+
+assert(results2.totalFlow == 200);
+
+assert(abs(results2.xA - 0.20) < 1e-10);
+
+assert(results2.balanceVerified == true);
+% Test 3: Pure component feeds
+
+results3 = matriflow_mixer(100, 100, 0, 1);
+
+assert(results3.totalFlow == 200);
+
+assert(results3.componentA == 100);
+
+assert(results3.componentB == 100);
+
+assert(results3.xA == 0.50);
+
+assert(results3.balanceVerified == true);
 disp('All MatriFlow tests passed!');
