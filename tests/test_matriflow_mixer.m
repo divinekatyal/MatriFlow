@@ -218,4 +218,12 @@ catch ME
     assert(strcmp(ME.message, ...
         'Invalid input xA2: Second feed mass fraction must be between 0 and 1.'));
 end
+% Test 20: Verify exact zero-total-flow diagnostic
+
+try
+    matriflow_mixer(0, 0, 0.20, 0.50);
+catch ME
+    assert(strcmp(ME.message, ...
+        'Invalid input: Both feed flow rates are zero. Total flow must be positive.'));
+end
 disp('All MatriFlow tests passed!');
