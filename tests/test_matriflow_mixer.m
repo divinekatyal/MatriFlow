@@ -108,4 +108,15 @@ catch
 end
 
 assert(errorCaught == true);
+% Test 10: Invalid mass fraction in second feed
+
+errorCaught = false;
+
+try
+    matriflow_mixer(100, 200, 0.20, 1.5);
+catch
+    errorCaught = true;
+end
+
+assert(errorCaught == true);
 disp('All MatriFlow tests passed!');
