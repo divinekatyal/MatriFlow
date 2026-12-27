@@ -210,4 +210,12 @@ catch ME
     assert(strcmp(ME.message, ...
         'Invalid input xA1: First feed mass fraction must be between 0 and 1.'));
 end
+% Test 19: Verify exact second-feed mass-fraction diagnostic
+
+try
+    matriflow_mixer(100, 200, 0.20, 1.5);
+catch ME
+    assert(strcmp(ME.message, ...
+        'Invalid input xA2: Second feed mass fraction must be between 0 and 1.'));
+end
 disp('All MatriFlow tests passed!');
