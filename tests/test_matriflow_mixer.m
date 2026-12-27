@@ -64,4 +64,15 @@ assert(abs(results5.xA - 0.50) < 1e-10);
 assert(abs(results5.xB - 0.50) < 1e-10);
 
 assert(results5.balanceVerified == true);
+% Test 6: Negative feed flow rate
+
+errorCaught = false;
+
+try
+    matriflow_mixer(-100, 200, 0.20, 0.50);
+catch
+    errorCaught = true;
+end
+
+assert(errorCaught == true);
 disp('All MatriFlow tests passed!');
