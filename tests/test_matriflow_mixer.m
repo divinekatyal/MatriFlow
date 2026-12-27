@@ -75,4 +75,15 @@ catch
 end
 
 assert(errorCaught == true);
+% Test 7: Invalid mass fraction
+
+errorCaught = false;
+
+try
+    matriflow_mixer(100, 200, 1.2, 0.50);
+catch
+    errorCaught = true;
+end
+
+assert(errorCaught == true);
 disp('All MatriFlow tests passed!');
