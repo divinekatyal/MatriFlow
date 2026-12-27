@@ -141,4 +141,19 @@ assert(abs(results12.xA - 0.40) < 1e-10);
 assert(abs(results12.xB - 0.60) < 1e-10);
 
 assert(results12.balanceVerified == true);
+% Test 13: Both feeds contain pure component A
+
+results13 = matriflow_mixer(100, 200, 1, 1);
+
+assert(results13.totalFlow == 300);
+
+assert(results13.componentA == 300);
+
+assert(results13.componentB == 0);
+
+assert(results13.xA == 1);
+
+assert(results13.xB == 0);
+
+assert(results13.balanceVerified == true);
 disp('All MatriFlow tests passed!');
