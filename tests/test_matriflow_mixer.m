@@ -49,4 +49,19 @@ assert(results4.totalFlow == 200);
 assert(abs(results4.xA - 0.30) < 1e-10);
 assert(abs(results4.xB - 0.70) < 1e-10);
 assert(results4.balanceVerified == true);
+% Test 5: Unequal feed rates
+
+results5 = matriflow_mixer(300, 100, 0.60, 0.20);
+
+assert(results5.totalFlow == 400);
+
+assert(results5.componentA == 200);
+
+assert(results5.componentB == 200);
+
+assert(abs(results5.xA - 0.50) < 1e-10);
+
+assert(abs(results5.xB - 0.50) < 1e-10);
+
+assert(results5.balanceVerified == true);
 disp('All MatriFlow tests passed!');
