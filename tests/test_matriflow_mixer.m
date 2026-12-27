@@ -41,4 +41,12 @@ assert(results3.componentB == 100);
 assert(results3.xA == 0.50);
 
 assert(results3.balanceVerified == true);
+% Test 4: One feed contains no component A
+
+results4 = matriflow_mixer(150, 50, 0.40, 0);
+
+assert(results4.totalFlow == 200);
+assert(abs(results4.xA - 0.30) < 1e-10);
+assert(abs(results4.xB - 0.70) < 1e-10);
+assert(results4.balanceVerified == true);
 disp('All MatriFlow tests passed!');
