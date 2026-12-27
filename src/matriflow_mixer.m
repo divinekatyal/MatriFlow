@@ -20,10 +20,12 @@ end
 if xA2 < 0 || xA2 > 1
     error('Invalid input xA2: Second feed mass fraction must be between 0 and 1.')
 end
+% Input validation: Total flow rate
 
 if F1 + F2 == 0
-    error('Total flow rate cannot be zero.')
+    error('Invalid input: Both feed flow rates are zero. Total flow must be positive.')
 end
+
 % MatriFlow - Material Balance Solver
 % Version 1.0
 % Purpose: Solve a two-feed mixer material balance
