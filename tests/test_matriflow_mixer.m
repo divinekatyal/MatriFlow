@@ -97,4 +97,15 @@ catch
 end
 
 assert(errorCaught == true);
+% Test 9: Negative mass fraction
+
+errorCaught = false;
+
+try
+    matriflow_mixer(100, 200, -0.2, 0.50);
+catch
+    errorCaught = true;
+end
+
+assert(errorCaught == true);
 disp('All MatriFlow tests passed!');
