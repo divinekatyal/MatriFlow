@@ -194,4 +194,12 @@ catch ME
     assert(strcmp(ME.message, ...
         'Invalid input F1: First feed flow rate cannot be negative.'));
 end
+% Test 17: Verify exact second-feed negative-flow diagnostic
+
+try
+    matriflow_mixer(100, -200, 0.20, 0.50);
+catch ME
+    assert(strcmp(ME.message, ...
+        'Invalid input F2: Second feed flow rate cannot be negative.'));
+end
 disp('All MatriFlow tests passed!');
