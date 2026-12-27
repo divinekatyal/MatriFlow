@@ -119,4 +119,15 @@ catch
 end
 
 assert(errorCaught == true);
+% Test 11: Zero flow in first feed
+
+results11 = matriflow_mixer(0, 200, 0.20, 0.50);
+
+assert(results11.totalFlow == 200);
+
+assert(abs(results11.xA - 0.50) < 1e-10);
+
+assert(abs(results11.xB - 0.50) < 1e-10);
+
+assert(results11.balanceVerified == true);
 disp('All MatriFlow tests passed!');
