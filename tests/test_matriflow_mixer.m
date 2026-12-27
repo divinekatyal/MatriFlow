@@ -201,34 +201,54 @@ end
 assert(errorCaught, 'Test 16 failed: Expected error was not thrown.');
 % Test 17: Verify exact second-feed negative-flow diagnostic
 
+errorCaught = false;
+
 try
     matriflow_mixer(100, -200, 0.20, 0.50);
 catch ME
+    errorCaught = true;
     assert(strcmp(ME.message, ...
         'Invalid input F2: Second feed flow rate cannot be negative.'));
 end
+
+assert(errorCaught, 'Test 17 failed: Expected error was not thrown.');
 % Test 18: Verify exact first-feed mass-fraction diagnostic
+
+errorCaught = false;
 
 try
     matriflow_mixer(100, 200, 1.2, 0.50);
 catch ME
+    errorCaught = true;
     assert(strcmp(ME.message, ...
         'Invalid input xA1: First feed mass fraction must be between 0 and 1.'));
 end
+
+assert(errorCaught, 'Test 18 failed: Expected error was not thrown.');
 % Test 19: Verify exact second-feed mass-fraction diagnostic
+
+errorCaught = false;
 
 try
     matriflow_mixer(100, 200, 0.20, 1.5);
 catch ME
+    errorCaught = true;
     assert(strcmp(ME.message, ...
         'Invalid input xA2: Second feed mass fraction must be between 0 and 1.'));
 end
+
+assert(errorCaught, 'Test 19 failed: Expected error was not thrown.');
 % Test 20: Verify exact zero-total-flow diagnostic
+
+errorCaught = false;
 
 try
     matriflow_mixer(0, 0, 0.20, 0.50);
 catch ME
+    errorCaught = true;
     assert(strcmp(ME.message, ...
         'Invalid input: Both feed flow rates are zero. Total flow must be positive.'));
 end
+
+assert(errorCaught, 'Test 20 failed: Expected error was not thrown.');
 disp('All MatriFlow tests passed!');
