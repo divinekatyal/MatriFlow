@@ -171,4 +171,19 @@ assert(results14.xA == 0);
 assert(results14.xB == 1);
 
 assert(results14.balanceVerified == true);
+% Test 15: Very small but valid feed flow rates
+
+results15 = matriflow_mixer(0.001, 0.002, 0.20, 0.50);
+
+assert(abs(results15.totalFlow - 0.003) < 1e-10);
+
+assert(abs(results15.componentA - 0.0012) < 1e-10);
+
+assert(abs(results15.componentB - 0.0018) < 1e-10);
+
+assert(abs(results15.xA - 0.40) < 1e-10);
+
+assert(abs(results15.xB - 0.60) < 1e-10);
+
+assert(results15.balanceVerified == true);
 disp('All MatriFlow tests passed!');
