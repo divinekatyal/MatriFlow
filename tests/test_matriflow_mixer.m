@@ -188,12 +188,17 @@ assert(abs(results15.xB - 0.60) < 1e-10);
 assert(results15.balanceVerified == true);
 % Test 16: Verify exact negative-flow diagnostic
 
+errorCaught = false;
+
 try
     matriflow_mixer(-100, 200, 0.20, 0.50);
 catch ME
+    errorCaught = true;
     assert(strcmp(ME.message, ...
         'Invalid input F1: First feed flow rate cannot be negative.'));
 end
+
+assert(errorCaught, 'Test 16 failed: Expected error was not thrown.');
 % Test 17: Verify exact second-feed negative-flow diagnostic
 
 try
