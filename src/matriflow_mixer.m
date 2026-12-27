@@ -11,8 +11,14 @@ if F2 < 0
     error('Invalid input F2: Second feed flow rate cannot be negative.')
 end
 
-if xA1 < 0 || xA1 > 1 || xA2 < 0 || xA2 > 1
-    error('Mass fractions must be between 0 and 1.')
+% Input validation: Mass fractions
+
+if xA1 < 0 || xA1 > 1
+    error('Invalid input xA1: First feed mass fraction must be between 0 and 1.')
+end
+
+if xA2 < 0 || xA2 > 1
+    error('Invalid input xA2: Second feed mass fraction must be between 0 and 1.')
 end
 
 if F1 + F2 == 0
