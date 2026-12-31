@@ -1,32 +1,51 @@
-# MatriFlow
-### Explainable Material Balance Solver & Diagnostic Toolkit
+ 
+# MatriFlow — Explainable Material Balance Solver & Diagnostic Toolkit
 
-**MatriFlow** is a MATLAB-based Chemical Engineering computational toolkit developed to solve, analyze, verify, and diagnose material balance problems in chemical processes.
+MatriFlow is a MATLAB-based Chemical Engineering computational toolkit developed to solve, analyze, verify, and diagnose material balance problems in chemical processes.
 
-It integrates material balance calculations, linear algebra, degrees-of-freedom analysis, consistency checking, feasibility diagnostics, and visualization into a modular engineering workflow.
+It combines material balance calculations, linear algebra, degrees-of-freedom analysis, consistency checks, feasibility diagnostics, and process visualization in one modular toolkit.
 
-## Core Capabilities
+## Key Features
 
-- **Material Balance Calculations:** Two-feed and multistream, multicomponent mixing.
-- **Degrees of Freedom Analysis:** Equation counting and matrix-rank-based analysis.
-- **Linear System Analysis:** Solving and classifying unique, underdetermined, and inconsistent systems.
-- **Balance Verification:** Total and component balance residual checks.
-- **Equation Generation:** Structured material balance equations and explanations.
-- **Process Diagnostics:** Consistency, feasibility, and error analysis.
-- **Visualization:** Stream diagrams and material balance plots.
-- **Scenario Analysis:** Comparison of baseline and modified process cases.
-- **Sensitivity Analysis:** Evaluation of inlet perturbations and their effect on balance residuals.
+- Two-feed and multistream, multicomponent mixing calculations
+- Degrees-of-freedom (DOF) and matrix-rank analysis
+- Linear system solving and consistency diagnostics
+- Total and component material balance verification
+- Physical feasibility checks
+- Material balance equation generation
+- Stream diagrams and graphical result visualization
+- Scenario comparison and sensitivity analysis
+- Industrial process case study with recycle and purge streams
 
-## Technology
+## Industrial Process Case Study
 
-- MATLAB
-- Matrix computations and linear algebra
-- MATLAB function-based unit testing
-- Engineering data visualization
+MatriFlow includes a three-component steady-state process model featuring:
 
-## Example: Two-Feed Material Balance
+- Fresh feed and multicomponent mixing
+- Recycle stream calculations
+- Product and purge stream separation
+- Recycle equation solving
+- Overall and separator material balance verification
+- Degrees-of-freedom and consistency analysis
+- Physical feasibility checks
+- A 10% increased-feed scenario
+- Sensitivity analysis
 
-A mixer receives two feed streams:
+### Process Visualization
+
+**Industrial Process Flow Diagram**
+
+![Industrial Process Diagram](results/industrial_process_diagram.png)
+
+**Component Stream Comparison**
+
+![Industrial Stream Comparison](results/industrial_stream_comparison.png)
+
+Generated engineering results are available in `results/industrial_process_results.txt`.
+
+## Example: Multicomponent Mixing
+
+Consider two feed streams:
 
 | Parameter | Feed 1 | Feed 2 |
 |---|---:|---:|
@@ -35,53 +54,53 @@ A mixer receives two feed streams:
 | Component B | 80% | 50% |
 
 **Calculated outlet:**
+
 - Total flow rate: 300 kg/h
 - Component A: 120 kg/h
 - Component B: 180 kg/h
 - Outlet composition: 40% A and 60% B
 
-The total and component mass balances close under steady-state, non-reactive, no-loss assumptions.
+Assumptions: steady-state operation, no chemical reaction, no accumulation, and no material loss.
 
-## Execution
+## Technology Stack
+
+- MATLAB
+- Matrix computations and linear algebra
+- Numerical analysis
+- MATLAB function-based unit testing
+- Data visualization
+
+## Running the Project
+
+Open MATLAB and navigate to the project directory:
 
 ```matlab
 cd('path/to/MatriFlow');
+
 addpath(fullfile(pwd, 'src'));
 
 run(fullfile('examples', 'example_mixer.m'));
 ```
 
-## Testing & Verification
+To run the industrial process demonstration:
 
-Run the complete automated test collection:
+```matlab
+run(fullfile('examples', 'industrial_process_demo.m'));
+```
+
+## Testing and Verification
+
+Run the complete test suite:
 
 ```matlab
 addpath(fullfile(pwd, 'tests'));
 
 results = runtests('tests');
+
 disp(results);
 assertSuccess(results);
 ```
 
-**Latest complete test execution:**
+**Latest verification:**
 
-| Metric | Result |
-|---|---:|
-| Tests passed | 57 |
-| Failed | 0 |
-| Incomplete | 0 |
-| Execution time | 0.56119 seconds |
-
-## Engineering Scope & Limitations
-
-MatriFlow primarily addresses steady-state, non-reactive material balances. Numerical rank and tolerance choices affect linear-system classification. Feasibility checks do not replace comprehensive process validation. Scenario and sensitivity modules provide diagnostic comparisons rather than validated plant predictions.
-
-MatriFlow is an educational and computational engineering toolkit, not a certified industrial process simulation package.
-
-## Technical Reference
-
-Felder, R. M., Rousseau, R. W., & Bullard, L. G. *Elementary Principles of Chemical Processes*.
-
-**Domain:** Chemical Engineering | Process Calculations | Computational Engineering
-
-**Platform:** MATLAB
+- Tests passed: 68
