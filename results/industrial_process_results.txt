@@ -1,0 +1,62 @@
+MATRIFLOW INDUSTRIAL PROCESS REPORT
+==================================
+
+Three-component steady-state process with recycle and purge
+
+BASELINE
+Fresh feed: 200.000000 kg/h
+Recycle: 200.980392 kg/h
+Mixed: 400.980392 kg/h
+Product: 152.450980 kg/h
+Purge: 47.549020 kg/h
+
+Component    Fresh       Recycle     Product     Purge
+A            100.0000    17.6471    94.1176     5.8824
+B             60.0000    90.0000    45.0000    15.0000
+C             40.0000    93.3333    13.3333    26.6667
+
+DOF: 0
+Overall balance verified: 1
+Separator balance verified: 1
+Physical feasibility: 1
+All checks passed: 1
+
+10 PERCENT HIGHER FRESH FEED
+Fresh feed: 220.000000 kg/h
+Recycle: 221.078431 kg/h
+Mixed: 441.078431 kg/h
+Product: 167.696078 kg/h
+Purge: 52.303922 kg/h
+
+Component    Fresh       Recycle     Product     Purge
+A            110.0000    19.4118   103.5294     6.4706
+B             66.0000    99.0000    49.5000    16.5000
+C             44.0000   102.6667    14.6667    29.3333
+
+DOF: 0
+Overall balance verified: 1
+Separator balance verified: 1
+Physical feasibility: 1
+All checks passed: 1
+
+SCENARIO COMPARISON
+Both cases balance verified
+
+SENSITIVITY COEFFICIENTS
+A: 1.000000
+B: 1.000000
+C: 1.000000
+
+ASSUMPTIONS
+- Steady-state operation
+- No chemical reaction
+- No accumulation
+- No material loss outside defined streams
+- Fixed component split fractions
+- All flows measured in kg/h
+
+LIMITATIONS
+- Separator split fractions are assumed inputs.
+- No separator equipment model is included.
+- No thermodynamic or kinetic calculations are performed.
+- Sensitivity analysis holds outlet flows fixed.
